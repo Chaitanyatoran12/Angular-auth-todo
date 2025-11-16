@@ -1,59 +1,122 @@
-# AngularAuthTodo
+Angular Auth Todo App
+A simple Angular application that includes:
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+✔ Login Page
 
-## Development server
+✔ Signup Page
 
-To start a local development server, run:
+✔ Todo List Page (only accessible after login)
 
-```bash
-ng serve
-```
+✔ LocalStorage-based authentication
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+✔ Add/Delete tasks
 
-## Code scaffolding
+✔ Logout button
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+✔ Fully responsive UI
 
-```bash
-ng generate component component-name
-```
+This project is beginner-friendly and demonstrates basic form handling, reactive forms, routing, and simple authentication logic in Angular.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+--> Features
+1. Authentication
 
-```bash
-ng generate --help
-```
+Signup with Name, Email, Password
 
-## Building
+Login using stored credentials
 
-To build the project run:
+Automatic redirect after signup → login
 
-```bash
-ng build
-```
+Authentication stored in localStorage
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+2. Todo Management
 
-## Running unit tests
+Add tasks
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Delete tasks
 
-```bash
-ng test
-```
+Tasks stored in component state
 
-## Running end-to-end tests
+Clean UI with spacing and proper layout
 
-For end-to-end (e2e) testing, run:
+3. Navigation
 
-```bash
-ng e2e
-```
+Login → Signup → Todo
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Logout from Todo page returns you to Login page
 
-## Additional Resources
+Header navigation for all pages
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+--> Project Structure
+src/
+ ├── app/
+ │    ├── app.component.ts
+ │    ├── app.routes.ts
+ │    ├── pages/
+ │    │     ├── login/
+ │    │     ├── signup/
+ │    │     └── todo/
+ │    └── services/
+ │
+ ├── main.ts
+ └── index.html
+
+Technologies Used
+
+* Angular 17+
+
+* TypeScript
+
+* Reactive Forms
+
+* LocalStorage
+
+* HTML & CSS
+
+--> Installation & Setup
+1️. Clone the repository
+git clone https://github.com/your-username/angular-auth-todo.git
+
+2️. Navigate into the project
+cd angular-auth-todo
+
+3️. Install dependencies
+npm install
+
+4️. Run the development server
+ng serve -o
+
+--> How It Works
+▶ Signup
+
+User enters name, email, password
+
+Data is saved in localStorage as:
+
+{
+  "name": "User",
+  "email": "user@gmail.com",
+  "password": "12345"
+}
+
+
+Redirects to Login page
+
+▶ Login
+
+Reads saved user from localStorage
+
+Validates email + password
+
+On success → navigate to /todo
+
+On failure → shows error message
+
+▶ Todo Page
+
+Add tasks using a form
+
+Delete tasks using button
+
+Tasks displayed in a styled list
+
+Logout button clears session and returns to login

@@ -1,0 +1,21 @@
+<div class="login-container">
+
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+    
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="Enter your email" />
+
+    <label>Password</label>
+    <input type="password" formControlName="password" placeholder="Enter your password" />
+
+    <button type="submit">Login</button>
+
+    <p class="signup-text">
+      Don't have an account? 
+      <a routerLink="/signup">Sign Up</a>
+    </p>
+
+  </form>
+</div>
